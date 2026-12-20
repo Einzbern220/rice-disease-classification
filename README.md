@@ -2,6 +2,9 @@
 
 基于 PyTorch 的水稻叶片病害图像分类项目，包含**数据预处理、训练、评估和单图预测代码**，并已在本地真实数据上跑通一次 ResNet18 baseline（结果见下文）。仓库不提交数据集和模型权重。
 
+- GitHub 仓库：https://github.com/Einzbern220/rice-disease-classification
+- 已训练模型和最小推理包：[Release v0.1.0](https://github.com/Einzbern220/rice-disease-classification/releases/tag/v0.1.0)
+
 ![8 个类别样例](docs/class_preview.jpg)
 
 *类别样例由本地数据抽样拼接，数据来源见下方“数据来源与引用”。*
@@ -242,7 +245,7 @@ Image: rice_dataset/val/Rice Blast/example.jpg
 | Rice Stripes | 0.8400 | 0.9474 | 0.8905 | 266 |
 | Rice Tungro | 0.8736 | 0.9833 | 0.9252 | 239 |
 
-轻量结果已归档在 [`results/baseline_resnet18/`](results/baseline_resnet18/)：`args.json`、`history.csv`、`summary.json`、`val_metrics.json`。权重 `runs/rice_resnet18/best.pt`（约 43 MB）仅保存在本机，被 `.gitignore` 排除，可在 Releases 或 Git LFS 中管理。该验证集同时参与早停和选模，不是独立的最终测试集。
+轻量结果已归档在 [`results/baseline_resnet18/`](results/baseline_resnet18/)：`args.json`、`history.csv`、`summary.json`、`val_metrics.json`。权重通过 [GitHub Release v0.1.0](https://github.com/Einzbern220/rice-disease-classification/releases/tag/v0.1.0) 的最小推理包提供，普通 Git 历史不包含权重。该验证集同时参与早停和选模，不是独立的最终测试集。
 
 需要注意，`Leaf Scald` 的 recall 只有 0.8124，且 `Rice` 的验证样本只有 16 张，因此这两个类别的单类指标稳定性有限；整体 accuracy 也不应脱离类别分布单独解读。
 
