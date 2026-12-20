@@ -276,7 +276,7 @@ YOLO11n（640×640，20 epoch）在验证集上的结果：
 - precision：**0.8847**
 - recall：**0.8695**
 
-使用方式、切块推理和完整限制说明见 [`field_detection/README.md`](field_detection/README.md)。最小单图推理命令如下：
+使用方式、切块推理和完整限制说明见 [`field_detection/README.md`](field_detection/README.md)。预训练权重和最小推理包在 [Release v0.2.0](https://github.com/Einzbern220/rice-disease-classification/releases/tag/v0.2.0) 的 `rice_field_detection_minimal.zip` 中。最小单图推理命令如下：
 
 ```powershell
 python field_detection/predict.py --weights runs/field_detection/yolo11n_640/weights/best.pt --image "D:\田间照片.jpg" --output "D:\field_result.jpg"
