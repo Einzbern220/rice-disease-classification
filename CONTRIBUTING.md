@@ -14,20 +14,24 @@ Thanks for your interest in improving this project.
 
 ```bash
 python -m pip install -r requirements.txt
+python -m pip install -r field_detection/requirements.txt
 python -m py_compile rice_common.py prepare_data.py train.py evaluate.py predict.py
+python -m py_compile field_detection/prepare_data.py field_detection/train.py field_detection/predict.py
 ```
 
-The dataset is not stored in this repository. See the README for the expected
-`rice_dataset/` layout and the dataset citation. Do not commit the dataset,
-generated caches, model weights, or the contents of `dist/`.
+The datasets are not stored in this repository. See the README and
+[`NOTICE.md`](NOTICE.md) for dataset citations and the expected local layouts.
+Do not commit raw datasets, generated caches, model weights, or the contents of
+`dist/`.
 
 ## License of contributions
 
 By submitting a contribution, you agree that it may be distributed under the
-same license as this project: the **PolyForm Noncommercial License 1.0.0**
-(see [`LICENSE.md`](LICENSE.md)). You retain copyright in your contribution.
-Do not submit third-party material unless its license is compatible with this
-project and you provide the required attribution.
+same license as this project: the **GNU Affero General Public License v3.0 or
+later** (see [`LICENSE.md`](LICENSE.md)). You retain copyright in your
+contribution. Do not submit third-party material unless its license is
+compatible with this project and you provide the required attribution.
 
-This project is source-available and noncommercial; it is not OSI-approved open
-source software.
+Third-party datasets and their derived images remain under their own licenses.
+The project uses Ultralytics YOLO (AGPL-3.0) for the field detector; keep the
+AGPL obligations in mind when changing or redistributing that component.

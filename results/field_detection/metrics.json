@@ -1,0 +1,20 @@
+{
+  "best_weights": "runs/field_detection/yolo11n_640/weights/best.pt",
+  "data": "data/field_yolo/data.yaml",
+  "imgsz": 640,
+  "batch": 16,
+  "epochs_requested": 20,
+  "map50": 0.914841386003958,
+  "map50_95": 0.5369033337734626,
+  "map75": 0.5532458934289697,
+  "precision": 0.884652892721276,
+  "recall": 0.8694651817605877,
+  "per_class_map50_95": {
+    "rice_leaf_roller": 0.6464881150952829,
+    "rice_water_weevil": 0.6529105735797123,
+    "rice_leafhopper": 0.6046309652195124,
+    "bacterial_blight": 0.5163412106951958,
+    "brown_spot": 0.4231079064937985,
+    "rice_blast": 0.3779412315572736
+  }
+}

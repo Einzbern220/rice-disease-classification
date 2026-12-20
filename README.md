@@ -1,9 +1,16 @@
-# 水稻病害图像分类（Rice Disease Classification）
+# 水稻病害识别：叶部分类、田间检测与田间分割准备
 
-基于 PyTorch 的水稻叶片病害图像分类项目，包含**数据预处理、训练、评估和单图预测代码**，并已在本地真实数据上跑通一次 ResNet18 baseline（结果见下文）。仓库不提交数据集和模型权重。
+基于 PyTorch 的水稻病虫害识别项目，包含：
+
+- 单叶近景图片的 8 类分类器（ResNet18）；
+- 田间近景图片的 6 类病虫害目标检测器（YOLO11n，输出检测框和预警信息）；
+- 水稻与杂草像素级区分的数据和训练路线（准备阶段，见 [`rice_weed/README.md`](rice_weed/README.md)）。
+
+Git 历史不包含原始数据集和模型权重；训练产物保存在本地 `runs/`，公开权重放在 Releases。
 
 - GitHub 仓库：https://github.com/Einzbern220/rice-disease-classification
-- 已训练模型和最小推理包：[Release v0.1.0](https://github.com/Einzbern220/rice-disease-classification/releases/tag/v0.1.0)
+- 当前模型与最小推理包：[Release v0.2.0](https://github.com/Einzbern220/rice-disease-classification/releases/tag/v0.2.0)
+- 历史版本 v0.1.0 仍保有自己的原始许可记录。
 
 ![8 个类别样例](docs/class_preview.jpg)
 
@@ -19,12 +26,16 @@
 | [`evaluate.py`](evaluate.py) | 输出 accuracy、macro-F1、每类指标和混淆矩阵 |
 | [`predict.py`](predict.py) | 对单张图片输出 Top-K 类别概率 |
 | [`requirements.txt`](requirements.txt) | Python 依赖 |
-| [`LICENSE.md`](LICENSE.md) | PolyForm Noncommercial 1.0.0 非商业使用许可 |
-| [`NOTICE.md`](NOTICE.md) | 数据集来源、CC BY 4.0 许可和第三方声明 |
+| [`field_detection/`](field_detection/) | 田间病虫害检测：数据转换、训练、切块推理和预警 |
+| [`rice_weed/README.md`](rice_weed/README.md) | 水稻与杂草分割的数据集选择和后续训练方案 |
+| [`LICENSE.md`](LICENSE.md) | GNU AGPL v3.0 或更高版本许可 |
+| [`NOTICE.md`](NOTICE.md) | 两个数据集的来源、CC BY 4.0 许可和第三方声明 |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | 贡献方式及贡献许可说明 |
 | [`.gitignore`](.gitignore) | 排除原始数据、缓存、权重和运行产物 |
-| [`results/baseline_resnet18/`](results/baseline_resnet18/) | 已跑通 baseline 的训练曲线摘要、参数和评估指标 |
-| [`docs/class_preview.jpg`](docs/class_preview.jpg) | 8 个类别的样例拼图 |
+| [`results/baseline_resnet18/`](results/baseline_resnet18/) | 叶部分类 baseline 的轻量指标 |
+| [`results/field_detection/`](results/field_detection/) | 田间检测器的指标和训练曲线 |
+| [`docs/class_preview.jpg`](docs/class_preview.jpg) | 8 个叶部类别的样例拼图 |
+| [`docs/field_detection_preview.jpg`](docs/field_detection_preview.jpg) | 田间检测样例 |
 
 ## 数据集约定
 
@@ -245,9 +256,35 @@ Image: rice_dataset/val/Rice Blast/example.jpg
 | Rice Stripes | 0.8400 | 0.9474 | 0.8905 | 266 |
 | Rice Tungro | 0.8736 | 0.9833 | 0.9252 | 239 |
 
-轻量结果已归档在 [`results/baseline_resnet18/`](results/baseline_resnet18/)：`args.json`、`history.csv`、`summary.json`、`val_metrics.json`。权重通过 [GitHub Release v0.1.0](https://github.com/Einzbern220/rice-disease-classification/releases/tag/v0.1.0) 的最小推理包提供，普通 Git 历史不包含权重。该验证集同时参与早停和选模，不是独立的最终测试集。
+轻量结果已归档在 [`results/baseline_resnet18/`](results/baseline_resnet18/)：`args.json`、`history.csv`、`summary.json`、`val_metrics.json`。权重通过 [GitHub Release v0.2.0](https://github.com/Einzbern220/rice-disease-classification/releases/tag/v0.2.0) 的最小推理包提供，普通 Git 历史不包含权重。该验证集同时参与早停和选模，不是独立的最终测试集。
 
 需要注意，`Leaf Scald` 的 recall 只有 0.8124，且 `Rice` 的验证样本只有 16 张，因此这两个类别的单类指标稳定性有限；整体 accuracy 也不应脱离类别分布单独解读。
+
+## 田间病虫害检测（第二阶段）
+
+田间检测器使用 [Field Rice Disease and Pest Dataset](https://huggingface.co/datasets/InriaXagriscienceFM/field_rice_disease_and_pest_unlabeled) 训练，数据卡标注为 CC BY 4.0，共 9,296 张有标注田间近景图。去除 1,137 条完全重复记录、并将跨训练/验证集重复的组归入训练后，本地得到 6,710 训练 + 1,449 验证张唯一图像。
+
+检测类别为 3 类虫害 + 3 类病害：
+
+- 虫害：`rice_leaf_roller`（稻纵卷叶螟）、`rice_water_weevil`（稻水象甲）、`rice_leafhopper`（稻叶蝉）
+- 病害：`bacterial_blight`（白叶枯病）、`brown_spot`（胡麻斑病）、`rice_blast`（稻瘟病）
+
+YOLO11n（640×640，20 epoch）在验证集上的结果：
+
+- mAP50：**0.9148**
+- mAP50-95：**0.5369**
+- precision：**0.8847**
+- recall：**0.8695**
+
+使用方式、切块推理和完整限制说明见 [`field_detection/README.md`](field_detection/README.md)。最小单图推理命令如下：
+
+```powershell
+python field_detection/predict.py --weights runs/field_detection/yolo11n_640/weights/best.pt --image "D:\田间照片.jpg" --output "D:\field_result.jpg"
+```
+
+脚本会输出标注图和 JSON：包含每个候选框、类别计数，以及“检测到疑似病虫害”的 `warning`。它不是实验室诊断，高分辨率田块图使用 640/96 切块时可能出现额外误检，需要在真实目标田块上继续验证和校准阈值。
+
+当前检测器只覆盖上述 6 个类别，没有“水稻 vs 杂草”类别，也不能替代像素级的水稻/杂草分割；后者见 [`rice_weed/README.md`](rice_weed/README.md) 的准备方案。数据来源和许可差异见 [`NOTICE.md`](NOTICE.md)。
 
 ## 已知数据问题与后续方向
 
@@ -259,10 +296,12 @@ Image: rice_dataset/val/Rice Blast/example.jpg
 
 ## 许可
 
-本仓库的原创代码、文档和发布的模型权重采用 [PolyForm Noncommercial License 1.0.0](LICENSE.md) 授权，仅限非商业用途。该许可允许使用、修改和非商业性再分发，但不属于 OSI 定义的开源许可。
+自 v0.2.0 起，本仓库的原创代码、文档和发布的模型权重采用 [GNU Affero General Public License v3.0 或更高版本](LICENSE.md)（AGPL-3.0-or-later）授权。该许可允许商业使用、修改和再分发，但分发或提供网络服务时必须遵守 AGPL 的源代码开放等条款。
 
-第三方数据集及由其制作的样例图仍遵循原发布方的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可，详见 [`NOTICE.md`](NOTICE.md)。数据集本身不在本仓库中。
+之所以采用 AGPL，是因为田间检测模块依赖 Ultralytics YOLO（AGPL-3.0）；请同时遵守 [Ultralytics 的许可条款](https://www.ultralytics.com/license)。模型权重按 Ultralytics 的许可说明以 AGPL-3.0 分发。此前 v0.1.0 的发布物仍按各自发布时的许可条款提供。
+
+第三方数据集及由其制作的样例图仍遵循原发布方的许可（CC BY 4.0），详见 [`NOTICE.md`](NOTICE.md)。数据集本身不在本仓库中。
 
 ## 参与贡献
 
-欢迎通过 GitHub Issue 和 Pull Request 参与改进。贡献前请阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md)。提交贡献即表示同意该贡献按本项目相同的 PolyForm Noncommercial 1.0.0 许可提供。
+欢迎通过 GitHub Issue 和 Pull Request 参与改进。贡献前请阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md)。提交贡献即表示同意该贡献按本项目相同的 AGPL-3.0-or-later 许可提供。
