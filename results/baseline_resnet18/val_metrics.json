@@ -1,0 +1,162 @@
+{
+  "checkpoint": "runs/rice_resnet18/best.pt",
+  "split": "val",
+  "num_images": 2769,
+  "accuracy": 0.9122426868905742,
+  "macro_f1": 0.9172173584688952,
+  "class_names": [
+    "Healthy",
+    "Insect",
+    "Leaf Scald",
+    "Rice",
+    "Rice Blast",
+    "Rice Leaffolder",
+    "Rice Stripes",
+    "Rice Tungro"
+  ],
+  "per_class": {
+    "Healthy": {
+      "precision": 0.9403747870528109,
+      "recall": 0.9154228855721394,
+      "f1": 0.9277310924369748,
+      "support": 603
+    },
+    "Insect": {
+      "precision": 0.9035369774919614,
+      "recall": 1.0,
+      "f1": 0.9493243243243243,
+      "support": 281
+    },
+    "Leaf Scald": {
+      "precision": 0.9526462395543176,
+      "recall": 0.8123515439429929,
+      "f1": 0.8769230769230769,
+      "support": 421
+    },
+    "Rice": {
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1": 0.9411764705882353,
+      "support": 16
+    },
+    "Rice Blast": {
+      "precision": 0.914327917282127,
+      "recall": 0.889367816091954,
+      "f1": 0.9016751638747269,
+      "support": 696
+    },
+    "Rice Leaffolder": {
+      "precision": 0.9233870967741935,
+      "recall": 0.9271255060728745,
+      "f1": 0.9252525252525252,
+      "support": 247
+    },
+    "Rice Stripes": {
+      "precision": 0.84,
+      "recall": 0.9473684210526315,
+      "f1": 0.8904593639575972,
+      "support": 266
+    },
+    "Rice Tungro": {
+      "precision": 0.8736059479553904,
+      "recall": 0.9832635983263598,
+      "f1": 0.9251968503937008,
+      "support": 239
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Healthy",
+      "Insect",
+      "Leaf Scald",
+      "Rice",
+      "Rice Blast",
+      "Rice Leaffolder",
+      "Rice Stripes",
+      "Rice Tungro"
+    ],
+    "rows_are_true_labels": true,
+    "values": [
+      [
+        552,
+        14,
+        1,
+        0,
+        21,
+        0,
+        7,
+        8
+      ],
+      [
+        0,
+        281,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        4,
+        342,
+        2,
+        27,
+        8,
+        23,
+        11
+      ],
+      [
+        0,
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        27,
+        11,
+        7,
+        0,
+        619,
+        5,
+        15,
+        12
+      ],
+      [
+        3,
+        1,
+        5,
+        0,
+        8,
+        229,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        1,
+        6,
+        252,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        235
+      ]
+    ]
+  }
+}

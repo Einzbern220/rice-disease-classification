@@ -1,0 +1,18 @@
+{
+  "data": "data/processed",
+  "arch": "resnet18",
+  "pretrained": "DEFAULT",
+  "epochs": 20,
+  "batch_size": 64,
+  "workers": 0,
+  "input_size": 224,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "label_smoothing": 0.05,
+  "class_weights": "sqrt",
+  "patience": 5,
+  "seed": 42,
+  "device": "auto",
+  "no_amp": false,
+  "run_dir": "runs/rice_resnet18"
+}

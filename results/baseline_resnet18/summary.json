@@ -1,0 +1,18 @@
+{
+  "best_epoch": 14,
+  "best_val_macro_f1": 0.9172173584688952,
+  "epochs_run": 19,
+  "total_seconds": 2433.2548469,
+  "best_weights": "runs/rice_resnet18/best.pt",
+  "class_names": [
+    "Healthy",
+    "Insect",
+    "Leaf Scald",
+    "Rice",
+    "Rice Blast",
+    "Rice Leaffolder",
+    "Rice Stripes",
+    "Rice Tungro"
+  ],
+  "architecture": "resnet18"
+}

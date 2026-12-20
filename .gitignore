@@ -1,0 +1,27 @@
+# Local dataset and generated caches (too large for GitHub)
+rice_dataset/
+data/
+runs/
+
+# Model artifacts
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local release bundles
+dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tmp
