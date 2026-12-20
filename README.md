@@ -296,7 +296,7 @@ python field_detection/predict.py --weights runs/field_detection/yolo11n_640/wei
 
 ## 许可
 
-自 v0.2.0 起，本仓库的原创代码、文档和发布的模型权重采用 [GNU Affero General Public License v3.0 或更高版本](LICENSE.md)（AGPL-3.0-or-later）授权。该许可允许商业使用、修改和再分发，但分发或提供网络服务时必须遵守 AGPL 的源代码开放等条款。
+自 v0.2.0 起，本仓库的原创代码、文档和发布的模型权重采用 [GNU Affero General Public License v3.0 或更高版本](LICENSE.md)（AGPL-3.0-or-later）授权。该许可允许商业使用、修改和再分发，但分发或提供网络服务时必须遵守 AGPL 的源代码开放等条款。SPDX 标识：`AGPL-3.0-or-later`。GitHub 的自动许可证识别可能显示为 “Other”，以 [`LICENSE.md`](LICENSE.md) 正文为准。
 
 之所以采用 AGPL，是因为田间检测模块依赖 Ultralytics YOLO（AGPL-3.0）；请同时遵守 [Ultralytics 的许可条款](https://www.ultralytics.com/license)。模型权重按 Ultralytics 的许可说明以 AGPL-3.0 分发。此前 v0.1.0 的发布物仍按各自发布时的许可条款提供。
 
